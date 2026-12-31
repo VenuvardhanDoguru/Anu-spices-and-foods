@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /products/{productId} {
+      allow read: if true;
+      // Replace OWNER_UID with the Firebase Authentication UID of the store owner.
+      allow create, update, delete: if request.auth != null && request.auth.uid == "OWNER_UID";
+    }
+  }
+}
